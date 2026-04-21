@@ -32,7 +32,7 @@ Uživatel může nastavit:
 
 ---
 
-## 💡 Princip fungování
+## Princip fungování
 1. Mikrokontrolér měří vlhkost půdy
 2. Odesílá data na server
 3. Webová aplikace data ukládá a zobrazuje
@@ -53,32 +53,32 @@ Uživatel může nastavit:
 ## Spuštění projektu
 
 1. Klonování repozitáře
-´´´
+```
 git clone https://github.com/jonondrej12/smart-plant-watering.git
 cd smart-plant-watering
-´´´
+```
 
-2) Vytvoření virtuálního prostředí
-´´´
+2. Vytvoření virtuálního prostředí
+```
 python -m venv venv
-´´´
+```
 
-3) Aktivace venv
-´´´
+3. Aktivace venv
+```
 venv\Scripts\activate
-´´´
+```
 
-4) Instalace závislostí
-´´´
+4. Instalace závislostí
+```
 pip install -r requirements.txt
-´´´
+```
 
-5) Spuštění aplikace
-´´´
+5. Spuštění aplikace
+```
 python main.py
-´´´
+```
 
-6) Otevření v prohlížeči
-´´´
+6. Otevření v prohlížeči
+```
 http://localhost:3000
-´´´
+```
