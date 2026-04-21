@@ -1,23 +1,24 @@
-# 🌱 Samozavlažovací systém (IoT – Flask + MQTT)
+# Samozavlažovací systém (IoT – Flask + MQTT)
 
-## 📌 Popis projektu
+## Popis projektu
 Tento projekt je samozavlažovací systém založený na mikrokontroléru, který pravidelně měří vlhkost půdy a odesílá data do webové aplikace. Data jsou zobrazována v grafické podobě a uživatel může systém vzdáleně konfigurovat.
 
 ---
 
-## ⚙️ Funkce systému
+## Funkce systému
 
-### 🌡️ Měření vlhkosti
+### Měření vlhkosti
 - mikrokontrolér pravidelně měří vlhkost půdy
 - data se odesílají přes MQTT do serveru
 - ukládání a zobrazení historie měření
 
-### 🌐 Webové rozhraní
+### Webové rozhraní
 - zobrazení grafů vlhkosti
+- zobrazení dat o provozu čerpadla
 - přehled historie měření
 - stav zavlažování
 
-### 🚿 Ovládání zavlažování
+### Ovládání zavlažování
 Uživatel může nastavit:
 - interval měření
 - práh vlhkosti pro spuštění čerpadla
@@ -25,7 +26,7 @@ Uživatel může nastavit:
 
 ---
 
-## 📡 Komunikace
+## Komunikace
 - MQTT protokol pro přenos dat mezi mikrokontrolérem a serverem
 - Flask backend zpracovává data a poskytuje API i webové rozhraní
 
@@ -40,14 +41,44 @@ Uživatel může nastavit:
 
 ---
 
-## 🧠 Použité technologie
+## Použité technologie
 - Python (Flask)
 - MQTT (broker EMQX)
 - SQLite databáze
-- HTML/CSS/JS frontend
-- mikrokontrolér (např. Raspberry Pi Pico / ESP)
+- HTML frontend
+- mikrokontrolér Raspberry Pi Pico
 
 ---
 
-## 🚀 Shrnutí
-Projekt představuje chytré zavlažování, které automaticky reaguje na stav půdy a umožňuje uživatelské nastavení přes webové rozhraní.
+## Spuštění projektu
+
+1. Klonování repozitáře
+´´´
+git clone https://github.com/jonondrej12/smart-plant-watering.git
+cd smart-plant-watering
+´´´
+
+2) Vytvoření virtuálního prostředí
+´´´
+python -m venv venv
+´´´
+
+3) Aktivace venv
+´´´
+venv\Scripts\activate
+´´´
+
+4) Instalace závislostí
+´´´
+pip install -r requirements.txt
+´´´
+
+5) Spuštění aplikace
+´´´
+python main.py
+´´´
+
+6) Otevření v prohlížeči
+´´´
+http://localhost:3000
+´´´
