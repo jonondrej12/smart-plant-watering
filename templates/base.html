@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="cs">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Semestrální práce</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+            <div class="container-fluid">
+              <span class="navbar-brand"><h2>Semestrální práce</h2></span>
+            </div>
+          </nav>
+
+    </head>
+    
+    <body>
+      {% for mesg in get_flashed_messages() %}
+      <br>
+        <h3 class="text-danger">{{ mesg }}</h3>
+        <br>
+      {% endfor %}
+
+<h4 class="ms-3 fw-bold">Data ze senzoru vlhkosti</h4>
+      <canvas id="lineChart" width="1200" height="600" class="ms-3 mb-3"></canvas>
+      <br>
+      <script>
+        var ctx = document.getElementById("lineChart").getContext("2d");
+        var lineChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: {{ labels | safe }},
+            datasets: [
+              {
+                label: "Data points",
+                data: {{ values | safe }},
+                fill: false,
+                borderColor: "rgb(0, 0, 191)",
+                lineTension: 0.25
+              }
+            ]
+          },
+          options: {
+            responsive: false
+          }
+        });
+      </script>
+
+<div class="ms-3 mb-3">
+  Počet posledních záznamů, které bude graf zobrazovat:
+  <form action="/api/show_sensor" method="POST"> 
+    <div class="input-group mb-3 w-25">
+      <input type="number" name="meas_count" class="form-control">
+      <button type="submit" class="btn btn-primary">Zobrazit</button>
+    </div>
+  </form>
+</div>
+
+
+<div class="container w-100 mt-4">
+  <div class="row">
+    <div class="col">
+      <div class="input-group mb-3">
+        <form action="/api/delete_sensor" method="POST">
+          <button type="submit" class="btn btn-danger">Odstranit poslední záznam</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-4">
+      <form action="/api/delete_sensor_x" method="POST"> 
+        <div class="input-group mb-3">
+          <span class="input-group-text">Odstranit X posledních záznamů</span>
+          <input type="number" name="del_count" class="form-control">
+          <button type="submit" class="btn btn-danger">Odstranit</button>
+        </div>
+      </form>
+    </div>
+    <div class="col-5">
+      <form action="/api/delete_sensor_entry" method="POST">
+          <div class="input-group mb-3">
+          <span class="input-group-text">Odstranit konkrétní záznam</span>
+          <input type="datetime-local" id="datetime" name="datetime" class="form-control">
+          <button type="submit" class="btn btn-danger">Odstranit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<form action="/api/add_sensor" method="POST" class="w-50 ms-3">
+  Přidat záznam
+  <div class="input-group mb-3">
+    <span class="input-group-text">Datum a čas:</span>
+    <input type="datetime-local" name="timestamp" class="form-control">
+    <span class="input-group-text">Vlhkost:</span>
+    <input type="number" name="moisture" class="form-control">
+    <button type="submit" class="btn btn-success">Přidat</button>
+  </div>
+</form>
+
+<br>
+<br>
+<div class="ms-3 me-3">
+<h4 class="fw-bold">Data o provozu čerpadla</h4>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th scope="col">id</th>
+      <th scope="col">Datum a čas</th>
+      <th scope="col">Vlhkost před zalitím</th>
+      <th scope="col">Vlhkost po zalití</th>
+      <th scope="col">Doba běhu</th>
+      <th scope="col">Prahová hodnota vlhkosti</th>
+    </tr>
+  </thead>
+  <tbody id="tbody">
+    {% if data %}
+    {% for item in data %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.timestamp.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>{{ item.moisture_before}} %</td>
+      <td>{{ item.moisture_after}} %</td>
+      <td>{{ item.runtime }} sec</td>
+      <td>{{ item.treshold }} %</td>
+    </tr>
+    {% endfor %}
+    {% endif %}
+  </tbody>
+</table>
+
+{% if not data %}
+Bohužel žádné záznamy nejsou :(<br>
+{% endif %}
+
+</div>
+    <br>
+
+<div class="ms-3 mb-3">
+  Počet posledních záznamů, které budou v tabulce:
+  <form action="/api/show_pump" method="POST"> 
+    <div class="input-group mb-3 w-25">
+      <input type="number" name="count" class="form-control">
+      <button type="submit" class="btn btn-primary">Zobrazit</button>
+    </div>
+  </form>
+</div>    
+
+<div class="container w-100 mt-4">
+  <div class="row">
+    <div class="col">
+      <div class="input-group mb-3">
+        <form action="/api/delete_pump" method="POST">
+          <button type="submit" class="btn btn-danger">Odstranit poslední záznam</button>
+        </form>
+      </div>
+    </div>
+    <div class="col">
+      <form action="/api/delete_pump_x" method="POST"> 
+        <div class="input-group mb-3">
+          <span class="input-group-text">Odstranit X posledních záznamů</span>
+          <input type="number" name="del_count" class="form-control">
+          <button type="submit" class="btn btn-danger">Odstranit</button>
+        </div>
+      </form>
+    </div>
+    <div class="col">
+      <form action="/api/delete_pump_entry" method="POST">
+          <div class="input-group mb-3">
+          <span class="input-group-text">Odstranit záznam podle id</span>
+          <input type="number" name="entry_id" class="form-control">
+          <button type="submit" class="btn btn-danger">Odstranit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<form action="/api/add_pump" method="POST" class="w-100 ms-3">
+  Přidat záznam
+
+  <div class="input-group w-75 mb-1">
+    <span class="input-group-text">Datum a čas:</span>
+    <input type="datetime-local" name="timestamp" class="form-control">
+    <span class="input-group-text">Vlhkost před: (%)</span>
+    <input type="number" name="moist_bef" class="form-control">
+    <span class="input-group-text">Vlhkost po: (%)</span>
+    <input type="number" name="moist_aft" class="form-control">
+  </div>
+  <div class="input-group mb-3 w-50">
+    <span class="input-group-text">Doba běhu: (sec)</span>
+    <input type="number" name="runtime" class="form-control">
+    <span class="input-group-text">Prahová hodnota vlhkosti pro spuštění: (%)</span>
+    <input type="number" name="treshold" class="form-control">
+    <button type="submit" class="btn btn-success">Přidat</button>
+  </div>
+</form>
+  
+<br><br>
+<h4 class="ms-3 mb-2 fw-bold">Nastavení systému</h4>
+<form action="/pump_setting" method="POST" class="w-100">
+  <div class="input-group w-50 ms-3 mb-2" >
+    <span class="input-group-text">Doba provozu čerpadla při spuštění: (sekundy)</span>
+    <input type="number" name="runtime" class="form-control">
+  </div>
+  <div class="input-group w-50 ms-3 mb-2" >
+    <span class="input-group-text">Prahová hodnota vlhkosti pro spuštění: (%)</span>
+    <input type="number" name="treshold" class="form-control">
+  </div>
+  <div class="input-group w-50 ms-3 mb-4" >
+    <span class="input-group-text">Interval kontroly: (sekundy)</span>
+    <input type="number" name="interval" class="form-control">
+    <button type="submit" class="btn btn-success">Nastavit</button>
+  </div>
+</form>
+<br><br>
+
+<h5 class="ms-3 fw-bold">Aktuální nastavení</h5>
+<div class="ms-3 mb-4">
+Doba běhu: {{settings.runtime}} <br>
+Prahová hodnota vlhkosti pro spuštění: {{settings.treshold}} % <br>
+Interval kontroly: {{settings.interval}} <br>
+</div>
+
+</body>
+</html>
